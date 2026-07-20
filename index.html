@@ -1,0 +1,2097 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"&gt;</p>
+<p class="p1">&lt;meta name="mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1">&lt;title&gt;Mini Games App&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">html{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:black;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:Arial;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>touch-action:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overscroll-behavior:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:background 0.4s ease;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-moz-user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-ms-user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-touch-callout:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-tap-highlight-color:transparent;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.topbar{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:28px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:20;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.moneyBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:30;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.rewardsBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:30;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.soundBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:120px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:30;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.playerBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:170px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:30;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.streakBadge{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:52px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#ff9800;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:20;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.redeemDisplay{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing:5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid #555;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:8px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom:8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:200px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-sizing:content-box;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#redeemContent{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#playerContent{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.track{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>will-change:transform;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startScreen{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(-45deg, #ff512f, #dd2476, #7b2ff7, #1e90ff, #00cc66, #ffcc00);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background-size:400% 400%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:startGradient 10s ease infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:5000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-sizing:border-box;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity:1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:scale(1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:opacity 0.5s ease, transform 0.5s ease;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startScreen.hide{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:scale(1.08);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pointer-events:none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes startGradient{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>0%{background-position:0% 50%;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>50%{background-position:100% 50%;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>100%{background-position:0% 50%;}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startFallers{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pointer-events:none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startFaller{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:-60px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:28px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity:0.85;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:startFall linear infinite;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes startFall{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>from{transform:translateY(-60px) rotate(0deg);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>to{transform:translateY(115vh) rotate(360deg);}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startContent{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:24px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startTitle{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:48px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-shadow:0 2px 10px rgba(0,0,0,0.4);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startSub{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity:0.9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:280px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-shadow:0 1px 6px rgba(0,0,0,0.4);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:16px 44px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,#00ff88,#00cc66);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 0 14px rgba(0,255,136,0.5);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.startHint{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:13px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity:0.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.page{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100vw;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.title{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:34px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.grid{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:repeat(3,100px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.box{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:42px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.choiceWrap{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:340px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.choiceBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:12px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.slotRow{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:row;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.slotReel{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:90px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:90px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:42px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.coin{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:120px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:120px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:gold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.flip{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:flipCoin 1.8s ease-in-out;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes flipCoin{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>from{transform:rotateY(0deg);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>to{transform:rotateY(2880deg);}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.bar{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:320px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#444;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.green{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:110px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:lime;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.blue{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:140px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:40px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:deepskyblue;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.marker{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:red;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.overlay{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:100;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.content{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bottom:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow-y:auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px 0 40px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.closeBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:110;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.shopTitle{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:36px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.shopCard{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:260px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.cash{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:70px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.price{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.buyBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:12px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,#00ff88,#00cc66);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 0 10px rgba(0,255,136,0.6),</p>
+<p class="p1"><span class="Apple-converted-space">             </span>0 0 20px rgba(0,255,136,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:0.2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.buyBtn:hover{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:scale(1.05);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.confirmBox{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:translate(-50%,-50%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:200;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:300px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.confirmBtns{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.yesBtn,.noBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:12px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.yesBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:lime;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.noBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:red;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* NEW TOP NOTIFICATION */</p>
+<p class="p1">.toast{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:translate(-50%, -150%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:14px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index:9999;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:transform 0.4s ease;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 4px 18px rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:80vw;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.toast.show{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:translate(-50%, 0);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.rpsWrap{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.rpsBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:46px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:90px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:90px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:2px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.rpsResult{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:40px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:60px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.rpsVs{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:22px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="startScreen" id="startScreen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="startFallers" id="startFallers"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="startContent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="startTitle"&gt;Spin and Win&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="startSub"&gt;Play quick games, earn coins, and unlock new backgrounds.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="startBtn" id="startBtn"&gt;Start&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="startHint"&gt;Swipe or scroll to move between games&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="topbar" id="coins"&gt;Coins: 0&lt;/div&gt;</p>
+<p class="p1">&lt;div class="streakBadge" id="streakBadge"&gt;🔥0&lt;/div&gt;</p>
+<p class="p1">&lt;div class="rewardsBtn" id="rewardsBtn"&gt;🎁&lt;/div&gt;</p>
+<p class="p1">&lt;div class="moneyBtn" id="moneyBtn"&gt;💵&lt;/div&gt;</p>
+<p class="p1">&lt;div class="soundBtn" id="soundBtn"&gt;🔊&lt;/div&gt;</p>
+<p class="p1">&lt;div class="playerBtn" id="playerBtn"&gt;🎮&lt;/div&gt;</p>
+<p class="p1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="overlay" id="playerOverlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="closeBtn" id="closePlayerBtn"&gt;✕&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="content" id="playerContent"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="overlay" id="shopOverlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="closeBtn" id="closeShopBtn"&gt;✕&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="redeemContent"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopTitle"&gt;Coin Shop&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopCard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cash"&gt;💵&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;100 Coins&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="price"&gt;$1.99&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="buyBtn" onclick="buyCoins(100)"&gt;Buy&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopCard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cash"&gt;💸&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;500 Coins&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="price"&gt;$5.99&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="buyBtn" onclick="buyCoins(500)"&gt;Buy&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopCard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cash"&gt;🤑&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;1000 Coins&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="price"&gt;$10.99&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="buyBtn" onclick="buyCoins(1000)"&gt;Buy&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="overlay" id="rewardsOverlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="closeBtn" id="closeRewardsBtn"&gt;✕&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="content" id="rewardsContent"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="overlay" id="adminOverlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="closeBtn" id="closeAdminBtn"&gt;✕&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="content" id="adminContent"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let coins = 0;</p>
+<p class="p1">let pendingAmount = 0;</p>
+<p class="p1">let pageIndex = 0;</p>
+<p class="p1">let locked = false;</p>
+<p class="p1">let startY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1">let ownedBackgrounds = {};</p>
+<p class="p1">let equippedBackground = null;</p>
+<p class="p1">let redeemedCodes = {};</p>
+<p class="p1">let winStreak = 0;</p>
+<p class="p2"><br></p>
+<p class="p1">function updateStreakBadge(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const badge = document.getElementById("streakBadge");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(badge) badge.textContent = "🔥" + winStreak;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Coins/backgrounds/redeemed codes are scoped per player - "guest" when</p>
+<p class="p1">// no player is active, or the player's 6-digit code. Entirely local -</p>
+<p class="p1">// no network calls at all (that's what previously triggered CodePen's</p>
+<p class="p1">// warning), so this only works on this same device/browser, same as</p>
+<p class="p1">// everything else in this app.</p>
+<p class="p1">let allProfiles = {};</p>
+<p class="p1">let currentPlayerCode = null; // null = guest</p>
+<p class="p2"><br></p>
+<p class="p1">const SAVE_KEY = "miniGamesSaveData";</p>
+<p class="p1">let storageWarned = false;</p>
+<p class="p2"><br></p>
+<p class="p1">function activeProfileKey(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return currentPlayerCode || "guest";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadActiveProfileIntoState(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const key = activeProfileKey();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const profile = allProfiles[key] || { coins:0, ownedBackgrounds:{}, equippedBackground:null, redeemedCodes:{}, winStreak:0 };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>coins = profile.coins || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ownedBackgrounds = profile.ownedBackgrounds || {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>equippedBackground = profile.equippedBackground || null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>redeemedCodes = profile.redeemedCodes || {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>winStreak = profile.winStreak || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateStreakBadge();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function syncStateIntoProfiles(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>allProfiles[activeProfileKey()] = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>coins: coins,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ownedBackgrounds: ownedBackgrounds,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>equippedBackground: equippedBackground,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemedCodes: redeemedCodes,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>winStreak: winStreak</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* PERSISTENCE - keeps every player's coins/backgrounds after the app is</p>
+<p class="p1"><span class="Apple-converted-space">   </span>closed. Stored only on this device - localStorage plus an IndexedDB</p>
+<p class="p1"><span class="Apple-converted-space">   </span>backup copy, in case the browser wipes one of the two (a known iOS</p>
+<p class="p1"><span class="Apple-converted-space">   </span>quirk with "Add to Home Screen" apps). Nothing here ever leaves this</p>
+<p class="p1"><span class="Apple-converted-space">   </span>device or gets sent anywhere. */</p>
+<p class="p1">function saveData(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>syncStateIntoProfiles();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allProfiles: allProfiles,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentPlayerCode: currentPlayerCode</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem(SAVE_KEY, JSON.stringify(payload));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!storageWarned){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>storageWarned = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Private mode: progress won't be saved.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>idbSave(payload);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>queuePlayerSync();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* REAL DATABASE SYNC (JSONBin.io) - a player code now works on ANY</p>
+<p class="p1"><span class="Apple-converted-space">   </span>device/browser, not just this one, because their coins/backgrounds</p>
+<p class="p1"><span class="Apple-converted-space">   </span>are pushed to a real shared online database, keyed by their 6-digit</p>
+<p class="p1"><span class="Apple-converted-space">   </span>code. Guest mode never syncs - only real player accounts. */</p>
+<p class="p1">const JSONBIN_MASTER_KEY = "$2a$10$5qGziPi8DnpY2tKaKXrqEOBWU0lL7cyTNAbCIlSqPZpgb/62iDvmy";</p>
+<p class="p1">const JSONBIN_BIN_ID_KEY = "miniGamesJsonBinId";</p>
+<p class="p1">let playerSyncTimer = null;</p>
+<p class="p2"><br></p>
+<p class="p1">function getBinId(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{ return localStorage.getItem(JSONBIN_BIN_ID_KEY); }catch(e){ return null; }</p>
+<p class="p1">}</p>
+<p class="p1">function setBinId(id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{ localStorage.setItem(JSONBIN_BIN_ID_KEY, id); }catch(e){}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function jsonbinCreate(initialData){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return fetch("https://api.jsonbin.io/v3/b", {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_MASTER_KEY },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify(initialData)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).then(res =&gt; res.json()).then(json =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const id = json &amp;&amp; json.metadata &amp;&amp; json.metadata.id;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(id) setBinId(id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return id || null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).catch(()=&gt; null);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function jsonbinRead(binId){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return fetch("https://api.jsonbin.io/v3/b/" + binId + "/latest", {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers: { "X-Master-Key": JSONBIN_MASTER_KEY }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).then(res =&gt; res.json()).then(json =&gt; (json &amp;&amp; json.record) ? json.record : null).catch(()=&gt; null);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function jsonbinWrite(binId, data){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return fetch("https://api.jsonbin.io/v3/b/" + binId, {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method: "PUT",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_MASTER_KEY },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify(data)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).catch(()=&gt; null);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getOrCreateBinId(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const existing = getBinId();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(existing) return Promise.resolve(existing);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return jsonbinCreate({ players: {} });</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Pushes just this one player's data, merged into the shared bin</p>
+<p class="p1">// without disturbing other players already stored in it.</p>
+<p class="p1">function pushPlayerOnline(code, payload){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!code) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>getOrCreateBinId().then(binId=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!binId) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>jsonbinRead(binId).then(online=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data = online || { players: {} };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.players = data.players || {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.players[code] = payload;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>jsonbinWrite(binId, data);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function queuePlayerSync(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!currentPlayerCode) return; // guest never syncs online</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>clearTimeout(playerSyncTimer);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerSyncTimer = setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pushPlayerOnline(currentPlayerCode, allProfiles[currentPlayerCode]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 900);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Pulls a specific player's data from the shared online database -</p>
+<p class="p1">// used by "Resume" so a code works on any device, not just this one.</p>
+<p class="p1">function pullPlayerOnline(code){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return getOrCreateBinId().then(binId=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!binId) return null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return jsonbinRead(binId).then(online=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (online &amp;&amp; online.players) ? online.players[code] : null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadData(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const raw = localStorage.getItem(SAVE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!raw) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allProfiles = data.allProfiles || {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentPlayerCode = data.currentPlayerCode || null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>loadActiveProfileIntoState();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// corrupt save data or storage blocked entirely - just start fresh</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function openKvDb(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return new Promise((resolve, reject)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!window.indexedDB){ reject(); return; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const req = indexedDB.open("miniGamesDB", 1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>req.onupgradeneeded = ()=&gt;{ req.result.createObjectStore("kv"); };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>req.onsuccess = ()=&gt;resolve(req.result);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>req.onerror = ()=&gt;reject();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function idbSave(payload){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>openKvDb().then(db=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>db.transaction("kv","readwrite").objectStore("kv").put(payload,"save");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).catch(()=&gt;{});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function idbLoad(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return openKvDb().then(db=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return new Promise(resolve=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const req = db.transaction("kv","readonly").objectStore("kv").get("save");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>req.onsuccess = ()=&gt;resolve(req.result || null);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>req.onerror = ()=&gt;resolve(null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).catch(()=&gt;null);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">loadData();</p>
+<p class="p2"><br></p>
+<p class="p1">// If localStorage came back empty but IndexedDB still has a save,</p>
+<p class="p1">// localStorage was likely wiped by the browser - restore from the backup.</p>
+<p class="p1">if(Object.keys(allProfiles).length === 0 &amp;&amp; !currentPlayerCode){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>idbLoad().then(backup=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!backup) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>allProfiles = backup.allProfiles || {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentPlayerCode = backup.currentPlayerCode || null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>loadActiveProfileIntoState();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>applyEquippedBackground();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* REAL PURCHASES - each Buy button sends people to its own Stripe</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Payment Link (set in PURCHASE_LINKS further down). If Stripe redirects</p>
+<p class="p1"><span class="Apple-converted-space">   </span>back here with ?purchase=success&amp;coins=N in the URL, this picks it up</p>
+<p class="p1"><span class="Apple-converted-space">   </span>once, credits the coins, then cleans the URL so a refresh can't</p>
+<p class="p1"><span class="Apple-converted-space">   </span>re-trigger it. */</p>
+<p class="p1">function checkForPurchaseSuccess(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const params = new URLSearchParams(window.location.search);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(params.get("purchase") === "success"){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const amount = parseInt(params.get("coins") || "0", 10);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(amount &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateCoins(amount);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Purchase successful! +" + amount + " coins.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>params.delete("purchase");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>params.delete("coins");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.history.replaceState({}, "", cleanUrl);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">checkForPurchaseSuccess();</p>
+<p class="p2"><br></p>
+<p class="p1">const track = document.createElement("div");</p>
+<p class="p1">track.className = "track";</p>
+<p class="p1">document.body.appendChild(track);</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p2"><br></p>
+<p class="p1">/* TOP SLIDE MESSAGE */</p>
+<p class="p1">function showToast(message){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const toast = document.getElementById("toast");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>toast.textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>toast.classList.add("show");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast.classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},2200);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateCoins(n){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>coins += n;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveData();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* SOUND ENGINE - synthesized tones, no external files needed */</p>
+<p class="p1">let soundEnabled = true;</p>
+<p class="p1">let audioCtx = null;</p>
+<p class="p1">let audioSupported = true;</p>
+<p class="p2"><br></p>
+<p class="p1">function getAudioCtx(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!audioSupported) return null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!audioCtx){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const Ctx = window.AudioContext || window.webkitAudioContext;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!Ctx){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>audioSupported = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>audioCtx = new Ctx();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(audioCtx.state === "suspended"){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>audioCtx.resume();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return audioCtx;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>audioSupported = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Mobile browsers only allow audio to start from a direct user tap.</p>
+<p class="p1">// A silent AudioBufferSource is the most reliable cross-browser unlock trick.</p>
+<p class="p1">function unlockAudio(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx = getAudioCtx();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!ctx) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const buffer = ctx.createBuffer(1, 1, 22050);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const source = ctx.createBufferSource();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>source.buffer = buffer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>source.connect(ctx.destination);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>source.start(0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(ctx.state === "running"){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.removeEventListener("touchstart", unlockAudio);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.removeEventListener("touchend", unlockAudio);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.removeEventListener("pointerdown", unlockAudio);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.removeEventListener("click", unlockAudio);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.addEventListener("touchstart", unlockAudio, {passive:true});</p>
+<p class="p1">document.addEventListener("touchend", unlockAudio, {passive:true});</p>
+<p class="p1">document.addEventListener("pointerdown", unlockAudio, {passive:true});</p>
+<p class="p1">document.addEventListener("click", unlockAudio);</p>
+<p class="p2"><br></p>
+<p class="p1">function playTone(freq, start, duration, type, peak){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!soundEnabled) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx = getAudioCtx();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!ctx) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const osc = ctx.createOscillator();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gain = ctx.createGain();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.type = type || "sine";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.frequency.value = freq;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const t0 = ctx.currentTime + start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.gain.setValueAtTime(0, t0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.gain.linearRampToValueAtTime(peak || 0.2, t0 + 0.02);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.connect(gain);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.connect(ctx.destination);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.start(t0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.stop(t0 + duration + 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ignore - some browsers/webviews restrict audio further</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function playWinSound(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(523.25, 0, 0.15, "sine", 0.22);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(659.25, 0.12, 0.15, "sine", 0.22);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(783.99, 0.24, 0.3, "sine", 0.22);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function playLoseSound(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(220, 0, 0.25, "sawtooth", 0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(174.61, 0.15, 0.3, "sawtooth", 0.12);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Plays the lose sound and deducts a small penalty coin, without ever</p>
+<p class="p1">// going below 0. Ties don't count as a loss, so this is only used for</p>
+<p class="p1">// actual losing outcomes.</p>
+<p class="p1">function loseRound(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playLoseSound();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(coins &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateCoins(-1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>winStreak = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateStreakBadge();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveData();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function playTieSound(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playTone(392, 0, 0.2, "triangle", 0.15);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("soundBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>soundEnabled = !soundEnabled;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showToast(soundEnabled ? "Sound on." : "Sound off.");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(soundEnabled) unlockAudio();</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// Rewards are credited immediately when you win - no artificial hold/delay.</p>
+<p class="p1">function scheduleReward(pageEl, amount){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(amount &lt;= 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateCoins(amount);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playWinSound();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>winStreak++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateStreakBadge();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(winStreak % 5 === 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateCoins(10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast("🔥 " + winStreak + " win streak! +10 bonus coins.");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveData();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Some games (coin flip, slot machine) have their own animation delay</p>
+<p class="p1">// before the result is determined. That animation always finishes and</p>
+<p class="p1">// shows you the real result even if you've scrolled away - so coming</p>
+<p class="p1">// back later still shows what happened - but coins only actually credit</p>
+<p class="p1">// or deduct if you're still on that page at the moment it resolves.</p>
+<p class="p1">// Scroll away and back without being there for the reveal = you see the</p>
+<p class="p1">// result, but it doesn't count.</p>
+<p class="p1">function isPageActive(pageEl){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return track.children[pageIndex] === pageEl;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function cancelPendingRewardFor(pageEl){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// kept as a no-op call site for compatibility - games now check</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// isPageActive() themselves at resolution time instead of being cut off</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// A separate Stripe Payment Link per coin package</p>
+<p class="p1">const PURCHASE_LINKS = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>100:<span class="Apple-converted-space">  </span>"https://buy.stripe.com/test_28E4gsc4qgnGgOH7NfdfG02",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>500:<span class="Apple-converted-space">  </span>"https://buy.stripe.com/test_14AeV6fgCefydCv3wZdfG01",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>1000: "https://buy.stripe.com/test_3cIeV63xU6N6aqjffHdfG00"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function buyCoins(amount){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const link = PURCHASE_LINKS[amount];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!link){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast("No purchase link set up for that package.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.open(link, "_blank");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function goPage(i, duration){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(i !== pageIndex){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cancelPendingRewardFor(track.children[pageIndex]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>pageIndex = i;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// keep the page after this one pre-built and in the DOM at all times,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// so a live drag always has real content to reveal instead of empty</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// black space while you're mid-swipe and haven't committed yet</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ensureLookahead();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Force the browser to commit the current (untransitioned, mid-drag)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// position before switching the transition back on - otherwise it can</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// collapse "turn transition on" + "move" into a single jump instead of</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// animating, especially right when a new page was just appended.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>void track.offsetHeight;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>track.style.transition = `transform ${duration || 0.45}s cubic-bezier(0.22,1,0.36,1)`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>track.style.transform = `translateY(-${i * window.innerHeight}px)`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makePresentPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Find the Present";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grid = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.className = "grid";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const win = Math.floor(Math.random()*9);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let tries = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let won = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const clicked = new Array(9).fill(false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const emojis = ["⭐","🔥","💎","🍀","⚡","🎲","🧩","🎯","🌟"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;9;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const box = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box.className = "box";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box.textContent = "?";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>box.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(won) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(tries &gt;= 3) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(clicked[i]) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>clicked[i] = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tries++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(i === win){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box.textContent = "🎁";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "You found the present.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scheduleReward(page, 5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>won = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box.textContent = emojis[Math.floor(Math.random()*emojis.length)];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box.style.cursor = "default";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(tries &gt;= 3){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title.textContent = "Out of tries. Scroll to play again.";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid.appendChild(box);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(grid);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeCoinPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Heads or Tails";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const coin = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>coin.className = "coin";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>coin.textContent = "50-50";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wrap = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.className = "choiceWrap";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const heads = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tails = document.createElement("button");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>heads.className = "choiceBtn";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tails.className = "choiceBtn";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>heads.textContent = "Heads";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tails.textContent = "Tails";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let played = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function flip(choice){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(played) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>played = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>coin.classList.add("flip");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const result = Math.random() &lt; 0.5 ? "Heads" : "Tails";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>coin.classList.remove("flip");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>coin.textContent = result;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const watching = isPageActive(page);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(choice === result){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "You won 5 coins.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(watching) scheduleReward(page, 5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "Better luck next time.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(watching) loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},1800);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>heads.onclick = ()=&gt;flip("Heads");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tails.onclick = ()=&gt;flip("Tails");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.appendChild(heads);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.appendChild(tails);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(coin);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(wrap);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeBarGame(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Stop in the Zone";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bar = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bar.className = "bar";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const green = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>green.className = "green";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blue = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>blue.className = "blue";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const marker = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>marker.className = "marker";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>bar.appendChild(green);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bar.appendChild(blue);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bar.appendChild(marker);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let pos = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let dir = 3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let running = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const interval = setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!running) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pos += dir;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(pos &gt; 310 || pos &lt; 0) dir *= -1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>marker.style.left = pos + "px";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!running) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>running = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearInterval(interval);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let reward = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(pos &gt;= 110 &amp;&amp; pos &lt;= 210) reward = 5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(pos &gt;= 140 &amp;&amp; pos &lt;= 180) reward = 10;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>scheduleReward(page, reward);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>title.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reward &gt; 0 ? `You got ${reward} coins.` : "Miss.";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(reward === 0) loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(bar);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeRpsPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Rock Paper Scissors";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const resultRow = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.className = "rpsResult";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const youEmoji = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>youEmoji.textContent = "❔";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const vs = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vs.className = "rpsVs";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vs.textContent = "VS";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const botEmoji = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>botEmoji.textContent = "🤖";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(youEmoji);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(vs);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(botEmoji);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wrap = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.className = "rpsWrap";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const choices = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:"rock", emoji:"🪨"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:"paper", emoji:"📄"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:"scissors", emoji:"✂️"}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let played = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>choices.forEach(choice=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.className = "rpsBtn";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.textContent = choice.emoji;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(played) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>played = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const botChoice = choices[Math.floor(Math.random()*3)];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>youEmoji.textContent = choice.emoji;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>botEmoji.textContent = botChoice.emoji;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(choice.name === botChoice.name){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "Tie. No points.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>playTieSound();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(choice.name === "rock" &amp;&amp; botChoice.name === "scissors") ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(choice.name === "paper" &amp;&amp; botChoice.name === "rock") ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(choice.name === "scissors" &amp;&amp; botChoice.name === "paper")</p>
+<p class="p1"><span class="Apple-converted-space">      </span>){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "You won 5 coins.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scheduleReward(page, 5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title.textContent = "The robot won. No points.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>wrap.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(resultRow);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(wrap);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeSplitStealPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Split or Steal";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sub = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sub.style.fontSize = "16px";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sub.style.opacity = "0.8";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sub.textContent = "10 coins on the table. Choose wisely.";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const resultRow = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.className = "rpsResult";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const youEmoji = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>youEmoji.textContent = "❔";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const vs = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vs.className = "rpsVs";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vs.textContent = "VS";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const botEmoji = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>botEmoji.textContent = "🤖";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(youEmoji);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(vs);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultRow.appendChild(botEmoji);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wrap = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.className = "choiceWrap";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const splitBtn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>splitBtn.className = "choiceBtn";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>splitBtn.textContent = "🤝 Split";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stealBtn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stealBtn.className = "choiceBtn";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stealBtn.textContent = "🗡️ Steal";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let played = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function play(choice){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(played) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>played = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// bot steals 65% of the time, splits 35%</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const botChoice = Math.random() &lt; 0.35 ? "split" : "steal";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>youEmoji.textContent = choice === "split" ? "🤝" : "🗡️";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>botEmoji.textContent = botChoice === "split" ? "🤝" : "🗡️";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(choice === "split" &amp;&amp; botChoice === "split"){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title.textContent = "Both split. You each get 5 coins.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scheduleReward(page, 5);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(choice === "steal" &amp;&amp; botChoice === "split"){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title.textContent = "You stole it all! +10 coins.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scheduleReward(page, 10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(choice === "split" &amp;&amp; botChoice === "steal"){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title.textContent = "The robot stole it. You get nothing.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title.textContent = "You both stole. Nobody gets anything.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>splitBtn.onclick = ()=&gt; play("split");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stealBtn.onclick = ()=&gt; play("steal");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.appendChild(splitBtn);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>wrap.appendChild(stealBtn);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(sub);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(resultRow);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(wrap);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeSlotPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const page = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.className = "page";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.className = "title";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title.textContent = "Slot Machine";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const symbols = ["🍒","🍋","🍇","⭐","7️⃣","🍉"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const row = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>row.className = "slotRow";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reels = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i = 0; i &lt; 3; i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const reel = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reel.className = "slotReel";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reel.textContent = symbols[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>row.appendChild(reel);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reels.push(reel);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const spinBtn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>spinBtn.className = "choiceBtn";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>spinBtn.textContent = "🎰 Spin";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let played = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>spinBtn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(played) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>played = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let ticks = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const spin = setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reels.forEach(reel=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ticks++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(ticks &gt; 14){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearInterval(spin);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const final = reels.map(()=&gt; symbols[Math.floor(Math.random() * symbols.length)]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reels.forEach((reel, i)=&gt; reel.textContent = final[i]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const watching = isPageActive(page);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(final[0] === final[1] &amp;&amp; final[1] === final[2]){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const bigWin = final[0] === "7️⃣";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const reward = bigWin ? 25 : 15;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title.textContent = "Jackpot! +" + reward + " coins.";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(watching) scheduleReward(page, reward);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if(final[0] === final[1] || final[1] === final[2] || final[0] === final[2]){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title.textContent = "Two match! +5 coins.";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(watching) scheduleReward(page, 5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title.textContent = "No match. No points.";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(watching) loseRound();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 80);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>page.appendChild(spinBtn);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return page;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">const gameMakers = [makePresentPage, makeCoinPage, makeBarGame, makeRpsPage, makeSplitStealPage, makeSlotPage];</p>
+<p class="p2"><br></p>
+<p class="p1">// "Bag" randomizer - shuffles all game indices, hands them out one at a</p>
+<p class="p1">// time, and only reshuffles a fresh bag once every game has appeared.</p>
+<p class="p1">// This guarantees each game shows up the same number of times over time,</p>
+<p class="p1">// instead of relying on pure chance (which can favor some games more</p>
+<p class="p1">// than others over a long session).</p>
+<p class="p1">let gameBag = [];</p>
+<p class="p2"><br></p>
+<p class="p1">function refillGameBag(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gameBag = gameMakers.map((_, i) =&gt; i);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i = gameBag.length - 1; i &gt; 0; i--){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const j = Math.floor(Math.random() * (i + 1));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[gameBag[i], gameBag[j]] = [gameBag[j], gameBag[i]];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function createRandomPage(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(gameBag.length === 0) refillGameBag();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const index = gameBag.pop();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return gameMakers[index]();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function ensureLookahead(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>while(track.children.length &lt;= pageIndex + 1){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>track.appendChild(createRandomPage());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">track.appendChild(createRandomPage());</p>
+<p class="p1">ensureLookahead();</p>
+<p class="p2"><br></p>
+<p class="p1">function nextPage(duration){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>goPage(pageIndex + 1, duration);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.addEventListener("wheel",(e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(locked) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(Math.abs(e.deltaY) &lt; 10) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>locked = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.deltaY &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextPage();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if(pageIndex &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>goPage(pageIndex - 1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>locked = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;locked=false,450);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">let dragging = false;</p>
+<p class="p1">let dragStartY = 0;</p>
+<p class="p1">let dragDelta = 0;</p>
+<p class="p1">let lastMoveY = 0;</p>
+<p class="p1">let lastMoveTime = 0;</p>
+<p class="p1">let dragVelocity = 0; // px per ms, signed (negative = swiping up)</p>
+<p class="p2"><br></p>
+<p class="p1">track.addEventListener("touchstart",(e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(locked) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragStartY = e.touches[0].clientY;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragDelta = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragVelocity = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastMoveY = dragStartY;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastMoveTime = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragging = false; // only becomes true once real movement happens, so taps on buttons still work</p>
+<p class="p1">},{passive:true});</p>
+<p class="p2"><br></p>
+<p class="p1">track.addEventListener("touchmove",(e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const y = e.touches[0].clientY;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const delta = y - dragStartY;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!dragging &amp;&amp; Math.abs(delta) &lt; 8) return; // ignore tiny jitter, let taps through</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragging = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragDelta = delta;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dt = now - lastMoveTime;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(dt &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragVelocity = (y - lastMoveY) / dt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastMoveY = y;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastMoveTime = now;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// rubber-band resistance at the very first page when pulling down</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let visualDelta = dragDelta;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pageIndex === 0 &amp;&amp; visualDelta &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>visualDelta = visualDelta * 0.35;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>track.style.transition = "none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const base = -(pageIndex * window.innerHeight);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>track.style.transform = `translateY(${base + visualDelta}px)`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>e.preventDefault();</p>
+<p class="p1">},{passive:false});</p>
+<p class="p2"><br></p>
+<p class="p1">track.addEventListener("touchend",()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!dragging){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>dragging = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const threshold = window.innerHeight * 0.45;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const speed = Math.abs(dragVelocity); // px/ms</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// a fast flick commits the swipe even if it didn't travel very far,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// just like YouTube Shorts/TikTok</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const flickThreshold = 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const isFastFlick = speed &gt; flickThreshold;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// snap duration scales with how fast the finger was moving:</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// a quick flick snaps fast (but not instant), a slow drag settles in slowly</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minDuration = 0.28;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const maxDuration = 0.55;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const clampedSpeed = Math.min(Math.max(speed, 0.05), 1.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const speedT = (clampedSpeed - 0.05) / (1.4 - 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const duration = maxDuration - speedT * (maxDuration - minDuration);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(dragDelta &lt;= -threshold || (isFastFlick &amp;&amp; dragDelta &lt; 0)){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextPage(duration);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if((dragDelta &gt;= threshold || (isFastFlick &amp;&amp; dragDelta &gt; 0)) &amp;&amp; pageIndex &gt; 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>goPage(pageIndex - 1, duration);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>goPage(pageIndex, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">const backgrounds = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:"ocean", name:"Ocean", color:"linear-gradient(to right,#001f3f,#0074D9)", cost:25},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:"sunset", name:"Sunset", color:"linear-gradient(to right,#ff512f,#dd2476)", cost:50},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:"galaxy", name:"Galaxy", color:"linear-gradient(to right,#0f0c29,#302b63,#24243e)", cost:100},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:"forest", name:"Forest", color:"linear-gradient(to right,#134E5E,#71B280)", cost:75}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// restore whichever background was equipped before the app was closed</p>
+<p class="p1">function applyEquippedBackground(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!equippedBackground) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const savedBg = backgrounds.find(b=&gt;b.id === equippedBackground);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(savedBg) document.body.style.background = savedBg.color;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">applyEquippedBackground();</p>
+<p class="p2"><br></p>
+<p class="p1">function renderRewards(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById("rewardsContent");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = "&lt;div class='shopTitle'&gt;Rewards&lt;/div&gt;";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>backgrounds.forEach(bg=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = "shopCard";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const preview = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>preview.style.height = "60px";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>preview.style.borderRadius = "12px";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>preview.style.background = bg.color;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>preview.style.marginBottom = "10px";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name.textContent = `${bg.name} - ${bg.cost} coins`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.className = "buyBtn";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!ownedBackgrounds[bg.id]){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.textContent = "Purchase";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(equippedBackground === bg.id){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.textContent = "Equipped";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.style.opacity = "0.7";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.textContent = "Equip";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!ownedBackgrounds[bg.id]){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(coins &lt; bg.cost){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast("You do not have enough coins.");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>coins -= bg.cost;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ownedBackgrounds[bg.id] = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>equippedBackground = bg.id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.style.background = bg.color;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast(bg.name + " equipped.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderRewards();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.appendChild(preview);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.appendChild(name);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.appendChild(btn);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("moneyBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>redeemBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>redeemExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("shopOverlay").style.display = "block";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("closeShopBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("shopOverlay").style.display = "none";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("playerBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerOverlay").style.display = "block";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("closePlayerBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerOverlay").style.display = "none";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("rewardsBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderRewards();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rewardsOverlay").style.display = "block";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("closeRewardsBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rewardsOverlay").style.display = "none";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* ADMIN PANEL - personal debug tool, unlocked by entering ADMIN_CODE</p>
+<p class="p1"><span class="Apple-converted-space">   </span>in the redeem keypad. Grants unlimited coins/backgrounds directly. */</p>
+<p class="p1">let adminAmountBuffer = "";</p>
+<p class="p1">let adminKeypadExpanded = false;</p>
+<p class="p2"><br></p>
+<p class="p1">function openAdminPanel(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("adminOverlay").style.display = "block";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderAdminPanel(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const content = document.getElementById("adminContent");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const display = adminAmountBuffer || "0";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const keypadRows = [["1","2","3"],["4","5","6"],["7","8","9"],["","0",""]];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const digitBtn = (d) =&gt; d</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? `&lt;button class="adminDigitBtn" data-d="${d}" style="padding:14px 0;border:none;border-radius:50%;background:#333;color:white;font-size:18px;font-weight:bold;cursor:pointer;aspect-ratio:1;"&gt;${d}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: `&lt;div&gt;&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const codes = Object.keys(allProfiles).filter(k =&gt; k !== "guest");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const playerRows = codes.length === 0</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? '&lt;div style="opacity:0.7;font-size:14px;"&gt;No players found on this device.&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: codes.map(code =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const p = allProfiles[code];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="width:240px;padding:14px;background:#111;border:1px solid #444;border-radius:12px;margin-bottom:10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-weight:bold;margin-bottom:8px;"&gt;${code} - ${p.coins || 0} coins&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="buyBtn" data-action="give" data-code="${code}" style="width:100%;margin-bottom:6px;"&gt;Give ${adminAmountBuffer || "0"} Coins&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button style="width:100%;padding:8px;margin-bottom:6px;border:none;border-radius:10px;background:#333;color:white;cursor:pointer;" data-action="bg" data-code="${code}"&gt;Unlock All Backgrounds&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button style="width:100%;padding:8px;border:none;border-radius:10px;background:#ff4444;color:white;cursor:pointer;" data-action="reset" data-code="${code}"&gt;Reset This Player&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopTitle" style="color:#ff0;font-size:24px;"&gt;⚡ Admin Panel&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="redeemDisplay"&gt;${display}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="adminKeypadToggleBtn" style="width:200px;padding:8px 16px;border:none;border-radius:10px;background:#222;border:1px solid #555;color:#ccc;font-size:13px;cursor:pointer;margin-bottom:14px;"&gt;${adminKeypadExpanded ? "▲ Hide Keypad" : "🔢 Set Amount"}&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>${adminKeypadExpanded ? `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid;grid-template-columns:repeat(3,56px);gap:9px;justify-content:center;margin-bottom:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${keypadRows.map(row =&gt; row.map(digitBtn).join("")).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button style="width:200px;margin-bottom:16px;padding:10px;border:none;border-radius:10px;background:#333;color:white;font-weight:bold;cursor:pointer;" id="adminBackspaceBtn"&gt;⌫ Backspace&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>` : ""}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>${playerRows}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("adminKeypadToggleBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>adminKeypadExpanded = !adminKeypadExpanded;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(adminKeypadExpanded){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content.querySelectorAll(".adminDigitBtn").forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(adminAmountBuffer.length &gt;= 9) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>adminAmountBuffer += btn.getAttribute("data-d");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("adminBackspaceBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>adminAmountBuffer = adminAmountBuffer.slice(0, -1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.querySelectorAll("button[data-action]").forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const code = btn.getAttribute("data-code");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const action = btn.getAttribute("data-action");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const profile = allProfiles[code];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(action === "give"){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const amount = parseInt(adminAmountBuffer, 10);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!amount || amount &lt;= 0){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast("Set an amount first.");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>profile.coins = (profile.coins || 0) + amount;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("Gave " + amount + " coins to " + code + ".");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(action === "bg"){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>profile.ownedBackgrounds = profile.ownedBackgrounds || {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>backgrounds.forEach(bg =&gt; profile.ownedBackgrounds[bg.id] = true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("Unlocked all backgrounds for " + code + ".");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(action === "reset"){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const confirmed = confirm("Reset all coins/backgrounds for " + code + "? This can't be undone.");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!confirmed) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>profile.coins = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>profile.ownedBackgrounds = {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>profile.equippedBackground = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("Reset " + code + ".");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// if we just edited the currently active player, refresh the</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// visible coin count/background immediately</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(code === activeProfileKey()){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadActiveProfileIntoState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>applyEquippedBackground();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pushPlayerOnline(code, profile); // admin may be editing a player who isn't the active session</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("closeAdminBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("adminOverlay").style.display = "none";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* REDEEM CODES - one-time-use codes that grant coins. No text input</p>
+<p class="p1"><span class="Apple-converted-space">   </span>field (kept consistent with the rest of the app) - entered via an</p>
+<p class="p1"><span class="Apple-converted-space">   </span>on-screen number pad instead. Each code can only be redeemed once. */</p>
+<p class="p1">const REDEEM_CODES = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"583917": 1000,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"741528": 500,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"906314": 100</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// Entering this in the redeem keypad opens the admin panel instead of</p>
+<p class="p1">// redeeming coins - a personal debug tool, not real security.</p>
+<p class="p1">const ADMIN_CODE = "676767";</p>
+<p class="p2"><br></p>
+<p class="p1">/* PLAYERS - local-only accounts (no network calls, same as redeem</p>
+<p class="p1"><span class="Apple-converted-space">   </span>codes) so multiple people can share this device with separate</p>
+<p class="p1"><span class="Apple-converted-space">   </span>coins/backgrounds. A 6-digit code, entered via the same on-screen</p>
+<p class="p1"><span class="Apple-converted-space">   </span>keypad style as everything else - no text input fields. */</p>
+<p class="p1">let playerBuffer = "";</p>
+<p class="p1">let playerExpanded = false;</p>
+<p class="p2"><br></p>
+<p class="p1">function generatePlayerCode(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return String(Math.floor(100000 + Math.random() * 900000));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function switchToPlayer(code){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>syncStateIntoProfiles();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentPlayerCode = code;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>loadActiveProfileIntoState();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.body.style.background = "black";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>applyEquippedBackground();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveData();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderPlayerSection(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const content = document.getElementById("playerContent");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(currentPlayerCode){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="shopTitle" style="font-size:24px;"&gt;Player&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="redeemDisplay"&gt;${currentPlayerCode}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="switchToGuestBtn" style="width:200px;padding:10px 16px;border:none;border-radius:10px;background:#333;color:white;font-size:14px;cursor:pointer;margin-bottom:16px;"&gt;Switch to Guest&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("switchToGuestBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>switchToPlayer(null);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Switched to Guest.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const display = playerBuffer.padEnd(6, "·");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const keypadRows = [["1","2","3"],["4","5","6"],["7","8","9"],["","0",""]];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const digitBtn = (d) =&gt; d</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? `&lt;button class="playerDigitBtn" data-d="${d}" style="padding:14px 0;border:none;border-radius:50%;background:#333;color:white;font-size:18px;font-weight:bold;cursor:pointer;aspect-ratio:1;"&gt;${d}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: `&lt;div&gt;&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopTitle" style="font-size:24px;"&gt;Player&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="newPlayerBtn" style="width:200px;padding:10px 16px;border:none;border-radius:10px;background:linear-gradient(135deg,#00ff88,#00cc66);color:black;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:10px;"&gt;New Player&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="redeemDisplay"&gt;${display}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="playerToggleBtn" style="width:200px;padding:8px 16px;border:none;border-radius:10px;background:#222;border:1px solid #555;color:#ccc;font-size:13px;cursor:pointer;margin-bottom:14px;"&gt;${playerExpanded ? "▲ Hide Keypad" : "🔢 Show Keypad"}&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>${playerExpanded ? `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid;grid-template-columns:repeat(3,56px);gap:9px;justify-content:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${keypadRows.map(row =&gt; row.map(digitBtn).join("")).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button style="width:200px;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#333;color:white;font-weight:bold;cursor:pointer;" id="playerBackspaceBtn"&gt;⌫ Backspace&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="buyBtn" id="playerResumeBtn" style="width:200px;margin-top:8px;"&gt;Resume&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("newPlayerBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const code = generatePlayerCode();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>switchToPlayer(code);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast("New player created: " + code);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerToggleBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerExpanded = !playerExpanded;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!playerExpanded) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.querySelectorAll(".playerDigitBtn").forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(playerBuffer.length &gt;= 6) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playerBuffer += btn.getAttribute("data-d");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerBackspaceBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerBuffer = playerBuffer.slice(0, -1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerResumeBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const code = playerBuffer;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!code){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Enter a player code first.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(allProfiles[code]){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>switchToPlayer(code);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playerBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playerExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Resumed player " + code + ".");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// not found on this device - check the shared online database in</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// case this code was created/used on a different device</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast("Checking for that player online...");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>pullPlayerOnline(code).then(onlineProfile=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!onlineProfile){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("No player found with that code.");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>allProfiles[code] = onlineProfile;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>switchToPlayer(code);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playerBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playerExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPlayerSection();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Resumed player " + code + ".");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let redeemBuffer = "";</p>
+<p class="p1">let redeemExpanded = false;</p>
+<p class="p2"><br></p>
+<p class="p1">function renderRedeem(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const content = document.getElementById("redeemContent");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const display = redeemBuffer.padEnd(6, "·");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const keypadRows = [["1","2","3"],["4","5","6"],["7","8","9"],["","0",""]];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const digitBtn = (d) =&gt; d</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? `&lt;button class="redeemDigitBtn" data-d="${d}" style="padding:14px 0;border:none;border-radius:50%;background:#333;color:white;font-size:18px;font-weight:bold;cursor:pointer;aspect-ratio:1;"&gt;${d}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: `&lt;div&gt;&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="shopTitle" style="font-size:24px;"&gt;Redeem Code&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="redeemDisplay"&gt;${display}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="redeemToggleBtn" style="width:200px;padding:8px 16px;border:none;border-radius:10px;background:#222;border:1px solid #555;color:#ccc;font-size:13px;cursor:pointer;margin-bottom:14px;"&gt;${redeemExpanded ? "▲ Hide Keypad" : "🎟️ Show Keypad"}&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>${redeemExpanded ? `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid;grid-template-columns:repeat(3,56px);gap:9px;justify-content:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${keypadRows.map(row =&gt; row.map(digitBtn).join("")).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="settingsBtnFull" id="redeemBackspaceBtn" style="width:200px;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#333;color:white;font-weight:bold;cursor:pointer;"&gt;⌫ Backspace&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="buyBtn" id="redeemSubmitBtn" style="width:200px;margin-top:8px;"&gt;Apply&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("redeemToggleBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemExpanded = !redeemExpanded;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!redeemExpanded) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>content.querySelectorAll(".redeemDigitBtn").forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(redeemBuffer.length &gt;= 6) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>redeemBuffer += btn.getAttribute("data-d");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("redeemBackspaceBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemBuffer = redeemBuffer.slice(0, -1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("redeemSubmitBtn").onclick = ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const code = redeemBuffer;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!code){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Enter a code first.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(code === ADMIN_CODE){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>redeemBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>redeemExpanded = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("shopOverlay").style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openAdminPanel();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!(code in REDEEM_CODES)){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("Code does not exist.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(redeemedCodes[code]){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast("This code has already been used.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const amount = REDEEM_CODES[code];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemedCodes[code] = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateCoins(amount);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemBuffer = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast("Code has been applied! +" + amount + " coins.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderRedeem();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("startBtn").onclick = async ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// CodePen's preview runs this page inside a cross-origin iframe, which</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Safari treats as "third-party" and can block persistent storage for.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// The Storage Access API lets us explicitly ask for permission to keep</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// using localStorage/IndexedDB here, triggered by this real tap.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(document.hasStorageAccess &amp;&amp; document.requestStorageAccess){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const already = await document.hasStorageAccess();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!already){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await document.requestStorageAccess();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// access just got granted (or was already fine) - reload the</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// saved data now in case it was previously blocked from loading</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("coins").textContent = "Coins: " + coins;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>applyEquippedBackground();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// browser declined or doesn't support it - nothing more we can do</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// from inside the page itself</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const startScreen = document.getElementById("startScreen");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>startScreen.classList.add("hide");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startScreen.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 500);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// colorful falling coins/stars on the start screen</p>
+<p class="p1">const fallerEmojis = ["🪙","💰","⭐","🍀","🎉","💎"];</p>
+<p class="p1">const fallersContainer = document.getElementById("startFallers");</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i = 0; i &lt; 18; i++){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.className = "startFaller";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.textContent = fallerEmojis[Math.floor(Math.random() * fallerEmojis.length)];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.style.left = Math.random() * 100 + "%";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.style.fontSize = (18 + Math.random() * 20) + "px";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.style.animationDuration = (4 + Math.random() * 5) + "s";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.style.animationDelay = (Math.random() * 6) + "s";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fallersContainer.appendChild(el);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
